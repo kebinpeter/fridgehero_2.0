@@ -1,0 +1,64 @@
+# Fridge Hero - Smart Recipe Discoverer
+
+Fridge Hero is a responsive, modern web application designed to help users discover delicious meals using ingredients they already have in their fridge. It features a premium glassmorphic dark-mode interface, a smart ingredient matching engine, and interactive step-by-step cooking checklists.
+
+## Features
+
+- **Intuitive Selection**: Interactive grid of 24 ingredients grouped by category (Proteins, Vegetables, Carbs, and Pantry/Dairy) with custom emojis.
+- **Strict Validation**: Limits selections to exactly 3 ingredients, prompting the user with a haptic/visual shake warning and toast notifications if they exceed the count.
+- **Smart Matching Engine**: 
+  - Searches a curated local database of 20 detailed recipes.
+  - Computes and displays matches dynamically.
+  - Sorts matching results by match quality: **Perfect Matches (3/3)** first, followed by **Great Matches (2/3)**, then **Partial Matches (1/3)**.
+  - Highlights what ingredients you have (checked in green) and what you still need to get (marked in red).
+- **Interactive Cooking Mode**: 
+  - Click on any recipe to open a detailed modal overlay containing preparation statistics (prep time, cook time, difficulty, calories, servings).
+  - Interactive recipe checklists where you can check off ingredients.
+  - Interactive step-by-step cooking guide where you click steps to tick them off as you complete them, with visual strikethroughs.
+  - Sparkly visual confetti celebration when all steps are successfully completed!
+- **Error & Network Simulators**: Includes a developer toggle to simulate API failures and network connection timeouts to verify the application's robust error-handling states.
+- **Responsive Layout**: Designed with a fluid CSS grid and flexbox that scales down beautifully from widescreen monitors to smartphones.
+
+## Project Structure
+
+```
+.
+├── index.html              # Main HTML structures and layout bindings
+├── styles.css              # Premium glassmorphic styles and custom keyframe animations
+├── script.js               # Recipe database, matching engine, and DOM controller
+└── README.md               # Project documentation and guide
+```
+
+## How to Run
+
+### Option 1: Direct File Launch
+No installation, node dependencies, or build servers are required! Simply double-click **`index.html`** or drag-and-drop it into any modern web browser.
+
+### Option 2: Local HTTP Server
+If you want to run it via an HTTP server (recommended for smoother transitions and console logs):
+1. Open a terminal in this project directory.
+2. Run the built-in python server:
+   ```bash
+   python -m http.server 8000
+   ```
+3. Open your browser and navigate to:
+   ```
+   http://localhost:8000
+   ```
+
+## Predefined Ingredients List
+
+The application features 24 popular ingredients:
+- **Proteins**: Chicken, Beef, Eggs, Tofu, Salmon
+- **Vegetables**: Tomato, Spinach, Onion, Garlic, Bell Pepper, Broccoli, Potato, Carrot
+- **Carbs & Grains**: Rice, Pasta, Bread, Noodles
+- **Pantry & Dairy**: Cheese, Butter, Milk, Olive Oil, Soy Sauce, Honey, Lemon
+
+## Technical Details
+
+- **HTML5 Elements**: Structured using semantic, accessible tags (`<header>`, `<main>`, `<section>`, `<article>`, `<button>`).
+- **CSS Grid & Variables**: Responsive layout grids are managed globally via responsive CSS variables. Flexbox is used for details alignment.
+- **Glassmorphic Glass Styling**: Accomplished via CSS `backdrop-filter: blur(12px)` and translucent borders.
+- **Interactive Sound Synthesis**: Simulates physical button clicks and cooking steps checklist completion using the browser's native Web Audio API (creating sine-wave oscillations on-the-fly) without needing external audio files.
+- **Confetti Engine**: Renders dynamic `div` elements with parameterized floating translations to simulate a physical celebration.
+- **API Simulation Modes**: Enables manual verification of graceful fallback designs under network timeouts.

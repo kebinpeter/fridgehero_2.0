@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fridge Hero - Discover delicious, step-by-step recipes matching ingredients from your fridge. Ready to cook instantly.">
+    <meta name="author" content="Fridge Hero Developer">
+    <title>Fridge Hero - Smart Recipe Finder</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="logo-container">
+                <span class="app-logo">🍳</span>
+                <div class="brand">
+                    <h1>FRIDGE HERO</h1>
+                    <p class="tagline">Dishes designed for your ingredients</p>
+                </div>
+            </div>
+            
+            <!-- Basket Panel showing current selection -->
+            <div id="selection-count-indicator" class="basket-panel">
+                <div class="basket-header">
+                    <span class="basket-title">🛒 Active Selection (<span id="selected-count">0</span>/3)</span>
+                </div>
+                <div id="active-basket-pills" class="basket-pills">
+                    <span class="empty-basket-text">Select 3 ingredients below...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="app-main">
+            <!-- Ingredient Selector Card -->
+            <section class="ingredient-selector-section">
+                <div class="section-header-card">
+                    <h2>What's in your fridge?</h2>
+                    <p>Select <strong>exactly 3</strong> ingredients from the categories below to cook something amazing.</p>
+                </div>
+
+                <!-- Grid of Ingredients (populated by JS) -->
+                <div id="ingredients-container" class="ingredients-container">
+                    <!-- Loading or static list fallback -->
+                    <div class="app-loader">
+                        <div class="spinner"></div>
+                        <p>Stocking the shelves...</p>
+                    </div>
+                </div>
+                
+                <!-- Action Row -->
+                <div class="search-action-container">
+                    <button id="btn-search" class="btn btn-search" disabled>
+                        <span>Select 3 Ingredients</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Recipe Results Section -->
+            <section id="results-section" class="results-section">
+                <div class="results-header">
+                    <h2>Matching Dishes</h2>
+                    <p>Delicious ideas you can make right now</p>
+                </div>
+                
+                <!-- Container (populated by JS) -->
+                <div id="results-container" class="results-container">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">🍲</div>
+                        <h3>Ready to cook?</h3>
+                        <p>Choose 3 ingredients above and click "Find Recipes" to search our database.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p class="footer-copy">&copy; 2026 Fridge Hero. All rights reserved.</p>
+            <div class="api-key-panel">
+                <span class="api-label">🔑 Gemini AI:</span>
+                <input type="password" id="gemini-api-key" placeholder="Enter Gemini API key..." class="api-key-input">
+                <button id="btn-save-key" class="btn btn-secondary btn-small">Save</button>
+                <button id="btn-clear-key" class="btn btn-secondary btn-small btn-clear">Clear</button>
+            </div>
+            <div class="developer-controls">
+                <button id="toggle-api-status" class="btn btn-secondary btn-small">
+                    ⚙️ Simulate API Failure: <strong>OFF</strong>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Recipe Detail Modal / Overlay -->
+    <div id="recipe-modal" class="modal">
+        <div class="modal-content animate-slide-up">
+            <button id="modal-close" class="modal-close-btn" aria-label="Close modal">&times;</button>
+            <div id="modal-recipe-details">
+                <!-- Modal content injected dynamically by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script src="script.js"></script>
+</body>
+</html>
