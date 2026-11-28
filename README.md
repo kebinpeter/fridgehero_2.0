@@ -2,6 +2,20 @@
 
 Fridge Hero is a responsive, modern web application designed to help users discover delicious meals using ingredients they already have in their fridge. It features a premium glassmorphic dark-mode interface, a smart ingredient matching engine, and interactive step-by-step cooking checklists.
 
+## Screenshots
+
+### Ingredient selection
+
+![Fridge Hero ingredient selection](ingredient-selection.png)
+
+### Matching dishes
+
+![Matching dishes for selected ingredients](matching-dishes.png)
+
+### Gemini API key setting
+
+![Gemini API key setting](gemini-api-key-setting.png)
+
 ## Features
 
 - **Intuitive Selection**: Interactive grid of 24 ingredients grouped by category (Proteins, Vegetables, Carbs, and Pantry/Dairy) with custom emojis.
@@ -23,10 +37,14 @@ Fridge Hero is a responsive, modern web application designed to help users disco
 
 ```
 .
-├── index.html              # Main HTML structures and layout bindings
-├── styles.css              # Premium glassmorphic styles and custom keyframe animations
-├── script.js               # Recipe database, matching engine, and DOM controller
-└── README.md               # Project documentation and guide
+├── index.html                  # Main HTML layout
+├── styles.css                  # Responsive app styling
+├── script.js                   # Recipe matching, UI, and Gemini integration
+├── README.md                   # Project guide and screenshots
+├── .gitignore                  # Excludes local and generated files
+├── ingredient-selection.png    # Ingredient picker screenshot
+├── matching-dishes.png         # Matching dishes screenshot
+└── gemini-api-key-setting.png  # API key field screenshot
 ```
 
 ## How to Run
@@ -54,6 +72,10 @@ The application features 24 popular ingredients:
 - **Carbs & Grains**: Rice, Pasta, Bread, Noodles
 - **Pantry & Dairy**: Cheese, Butter, Milk, Olive Oil, Soy Sauce, Honey, Lemon
 
+## Gemini API key
+
+Gemini is optional; without a key, the app uses its built-in recipe database. Enter your own key in the app and select **Save** to store it in that browser's local storage. The browser sends requests directly to Gemini, so a key used in a public website is visible to that user. Never commit a real API key or publish one in the source. Use a restricted key with usage limits, and avoid saving it on a shared device.
+
 ## Technical Details
 
 - **HTML5 Elements**: Structured using semantic, accessible tags (`<header>`, `<main>`, `<section>`, `<article>`, `<button>`).
@@ -62,3 +84,7 @@ The application features 24 popular ingredients:
 - **Interactive Sound Synthesis**: Simulates physical button clicks and cooking steps checklist completion using the browser's native Web Audio API (creating sine-wave oscillations on-the-fly) without needing external audio files.
 - **Confetti Engine**: Renders dynamic `div` elements with parameterized floating translations to simulate a physical celebration.
 - **API Simulation Modes**: Enables manual verification of graceful fallback designs under network timeouts.
+
+## Publish with GitHub Pages
+
+Upload the project files to the root of a GitHub repository. In the repository's Pages settings, choose the `main` branch and `/ (root)` as the publishing source. The site entry point is `index.html`.
