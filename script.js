@@ -448,8 +448,7 @@ const RECIPES_DATABASE = [
 ];
 
 // 3. UI State Management
-const DEFAULT_API_KEY = "AQ.Ab8RN6I9GsJHomydiXJj-iJQgIkyJCMbU2fvoNtlZIL2DhfkIw";
-let apiKey = localStorage.getItem("GEMINI_API_KEY") || DEFAULT_API_KEY;
+let apiKey = localStorage.getItem("GEMINI_API_KEY") || "";
 let selectedIngredients = [];
 let simulatedApiFailure = false; // Toggle to test API/network error handling
 
